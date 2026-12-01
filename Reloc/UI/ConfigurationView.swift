@@ -55,6 +55,22 @@ struct ConfigurationView: View {
                         }
                     }
 
+                    if viewModel.microJitterEnabled {
+                        Picker(selection: $viewModel.microJitterRadiusMeters) {
+                            Text("0.6 m").tag(0.6)
+                            Text("2 m").tag(2.0)
+                            Text("5 m").tag(5.0)
+                            Text("10 m").tag(10.0)
+                            Text("25 m").tag(25.0)
+                        } label: {
+                            Label {
+                                Text(L10n.tr("settings.micro_jitter.radius"))
+                            } icon: {
+                                SettingsIconBadge(systemName: "circle.dashed", color: RelocTheme.amber)
+                            }
+                        }
+                    }
+
                     Toggle(isOn: $viewModel.backgroundLocationIndicatorEnabled) {
                         Label {
                             VStack(alignment: .leading, spacing: 2) {

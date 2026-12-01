@@ -44,7 +44,8 @@
 "settings.duration.seconds" = "%d초";
 "settings.duration.hours" = "%d시간";
 "settings.gcj02" = "중국 본토 GCJ-02 좌표 보정";
-"settings.micro_jitter" = "자연 미세 흔들림 (±0.6m GPS 드리프트)";
+"settings.micro_jitter" = "미세 지터(정지 GPS 드리프트)";
+"settings.micro_jitter.radius" = "지터 반경";
 "settings.dynamic_island.title" = "Dynamic Island 표시기";
 "settings.dynamic_island.on_hint" = "백그라운드 실행 시 Dynamic Island/상태 막대에 파란색 위치 표시";
 "settings.dynamic_island.off_ready" = "숨김 (무음 백그라운드 위치 유지 중)";

@@ -44,7 +44,8 @@
 "settings.duration.seconds" = "%d sec";
 "settings.duration.hours" = "%d hr";
 "settings.gcj02" = "Mainland China GCJ-02 Offset";
-"settings.micro_jitter" = "Micro-Jitter (±0.6m GPS Drift)";
+"settings.micro_jitter" = "Micro-Jitter (stationary GPS drift)";
+"settings.micro_jitter.radius" = "Jitter radius";
 "settings.dynamic_island.title" = "Dynamic Island Indicator";
 "settings.dynamic_island.on_hint" = "Shows blue location pill in Dynamic Island / status bar";
 "settings.dynamic_island.off_ready" = "Hidden (silent background location active)";

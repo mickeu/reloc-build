@@ -91,6 +91,7 @@ public final class AccessoryLocationSession {
     private var activeVirtualTransport: RLVirtualAccessoryTransport?
     private var coreLocationConfirmed = false
     private var microJitterEnabled = false
+    private var microJitterRadiusMeters: Double = 0.6
     private var fastBurstUntil: TimeInterval = 0
     private var pendingKalmanReset = false
     private var burstMotionPacketsRemaining = 0
@@ -115,6 +116,7 @@ public final class AccessoryLocationSession {
         id: UUID = UUID(),
         initialLocation: TargetLocation,
         microJitterEnabled: Bool = false,
+        microJitterRadiusMeters: Double = 0.6,
         trajectoryDriver: TrajectoryDriver? = nil,
         joystickDriver: JoystickDriver? = nil,
         onEvent: @escaping EventCallback,
@@ -130,6 +132,7 @@ public final class AccessoryLocationSession {
         self.id = id
         self.locationBox = LiveLocationBox(initialLocation)
         self.microJitterEnabled = microJitterEnabled
+        self.microJitterRadiusMeters = microJitterRadiusMeters
         self.trajectoryDriver = trajectoryDriver
         self.joystickDriver = joystickDriver
         self.onEvent = onEvent
@@ -241,6 +244,13 @@ public final class AccessoryLocationSession {
     }
 
     /// Toggles stationary sub-meter GPS micro-jitter directly on the session thread (no main-thread timer).
+    /// Updates the stationary jitter radius (metres) live, without restarting the session.
+    public func setMicroJitterRadius(_ meters: Double) {
+        stateLock.lock()
+        microJitterRadiusMeters = meters
+        stateLock.unlock()
+    }
+
     public func setMicroJitterEnabled(_ enabled: Bool) {
         stateLock.lock()
         microJitterEnabled = enabled
@@ -833,7 +843,7 @@ public final class AccessoryLocationSession {
                         } else {
                             target = locationBox.get()
                             if effectiveStationaryJitter {
-                                target = CoordinateTransform.applyMicroJitter(to: target)
+                                target = CoordinateTransform.applyMicroJitter(to: target, radiusMeters: microJitterRadiusMeters)
                             }
                         }
 

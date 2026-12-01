@@ -44,7 +44,8 @@
 "settings.duration.seconds" = "%d 秒";
 "settings.duration.hours" = "%d 小時";
 "settings.gcj02" = "中國大陸地圖 GCJ-02 糾偏";
-"settings.micro_jitter" = "自然微漂移（±0.6m GPS 抖動）";
+"settings.micro_jitter" = "微抖動（靜止 GPS 漂移）";
+"settings.micro_jitter.radius" = "擾動半徑";
 "settings.dynamic_island.title" = "動態島背景提示";
 "settings.dynamic_island.on_hint" = "背景執行時在動態島 / 狀態列顯示藍色定位提示";
 "settings.dynamic_island.off_ready" = "已隱藏動態島提示（靜默背景定位執行中）";

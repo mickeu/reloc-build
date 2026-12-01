@@ -44,7 +44,8 @@
 "settings.duration.seconds" = "%d 秒";
 "settings.duration.hours" = "%d 小时";
 "settings.gcj02" = "中国大陆地图 GCJ-02 纠偏";
-"settings.micro_jitter" = "自然微漂移（±0.6m GPS 抖动）";
+"settings.micro_jitter" = "微抖动（静止 GPS 漂移）";
+"settings.micro_jitter.radius" = "扰动半径";
 "settings.dynamic_island.title" = "灵动岛后台提示";
 "settings.dynamic_island.on_hint" = "后台运行时在灵动岛 / 状态栏显示蓝色定位提示";
 "settings.dynamic_island.off_ready" = "已关闭灵动岛提示（静默后台定位运行）";

@@ -133,20 +133,26 @@ public enum ProxyRuleFormat: String, CaseIterable, Identifiable, Sendable {
         case .surge, .shadowrocket:
             return """
             #!name=Reloc Anti-Snapback
-            #!desc=Block Apple Wi-Fi/Cell location verification domains (gs-loc) to stabilize long-distance virtual GPS without breaking Apple Maps.
+            #!desc=Block Apple / AMap Wi-Fi+Cell location verification (gs-loc, gsp-ssl, bluedot) so long-distance virtual GPS stays put without breaking Apple Maps.
 
             [Rule]
             DOMAIN,gs-loc.apple.com,REJECT
             DOMAIN,gs-loc-cn.apple.com,REJECT
+            DOMAIN,gsp-ssl.ls.apple.com,REJECT
+            DOMAIN,bluedot.is.autonavi.com,REJECT
+            DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,REJECT
             """
         case .loon:
             return """
             #!name=Reloc Anti-Snapback
-            #!desc=Block Apple Wi-Fi/Cell location verification domains (gs-loc) to stabilize long-distance virtual GPS without breaking Apple Maps.
+            #!desc=Block Apple / AMap Wi-Fi+Cell location verification (gs-loc, gsp-ssl, bluedot) so long-distance virtual GPS stays put without breaking Apple Maps.
 
             [Rule]
             DOMAIN,gs-loc.apple.com,REJECT
             DOMAIN,gs-loc-cn.apple.com,REJECT
+            DOMAIN,gsp-ssl.ls.apple.com,REJECT
+            DOMAIN,bluedot.is.autonavi.com,REJECT
+            DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,REJECT
             """
         case .clash:
             return """
@@ -154,10 +160,16 @@ public enum ProxyRuleFormat: String, CaseIterable, Identifiable, Sendable {
             # Clash / Stash / Mihomo:
             - DOMAIN,gs-loc.apple.com,REJECT
             - DOMAIN,gs-loc-cn.apple.com,REJECT
+            - DOMAIN,gsp-ssl.ls.apple.com,REJECT
+            - DOMAIN,bluedot.is.autonavi.com,REJECT
+            - DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,REJECT
 
             # Quantumult X:
             host, gs-loc.apple.com, reject
             host, gs-loc-cn.apple.com, reject
+            host, gsp-ssl.ls.apple.com, reject
+            host, bluedot.is.autonavi.com, reject
+            host, bluedot.is.autonavi.com.gds.alibabadns.com, reject
             """
         }
     }
@@ -295,6 +307,7 @@ public final class CredentialStore {
         static let duration = "reloc.duration"
         static let gcj02Correction = "reloc.gcj02Correction"
         static let microJitter = "reloc.microJitter"
+        static let microJitterRadius = "reloc.microJitterRadius"
         static let backgroundLocationIndicator = "reloc.backgroundLocationIndicator"
         static let appearance = "reloc.appearance"
         static let language = L10n.languageDefaultsKey
@@ -344,6 +357,15 @@ public final class CredentialStore {
     public var microJitterEnabled: Bool {
         get { defaults.bool(forKey: Keys.microJitter) }
         set { defaults.set(newValue, forKey: Keys.microJitter) }
+    }
+
+    /// Stationary jitter radius in metres (ported from wloc `randomRadius`).
+    public var microJitterRadiusMeters: Double {
+        get {
+            let v = defaults.double(forKey: Keys.microJitterRadius)
+            return v > 0 ? v : 0.6
+        }
+        set { defaults.set(newValue, forKey: Keys.microJitterRadius) }
     }
 
     public var backgroundLocationIndicatorEnabled: Bool {

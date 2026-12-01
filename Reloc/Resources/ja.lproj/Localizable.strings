@@ -44,7 +44,8 @@
 "settings.duration.seconds" = "%d秒";
 "settings.duration.hours" = "%d時間";
 "settings.gcj02" = "中国本土 GCJ-02 座標補正";
-"settings.micro_jitter" = "微小ゆらぎ（±0.6m GPSドリフト）";
+"settings.micro_jitter" = "マイクロジッター（静止時 GPS ドリフト）";
+"settings.micro_jitter.radius" = "ジッター半径";
 "settings.dynamic_island.title" = "Dynamic Island 位置表示";
 "settings.dynamic_island.on_hint" = "バックグラウンド時にDynamic Island／ステータスバーへ表示";
 "settings.dynamic_island.off_ready" = "非表示（サイレントバックグラウンド位置情報で動作）";

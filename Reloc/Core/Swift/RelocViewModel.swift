@@ -44,6 +44,12 @@ public final class RelocViewModel: ObservableObject {
             session?.setMicroJitterEnabled(microJitterEnabled)
         }
     }
+    @Published public var microJitterRadiusMeters: Double {
+        didSet {
+            store.microJitterRadiusMeters = microJitterRadiusMeters
+            session?.setMicroJitterRadius(microJitterRadiusMeters)
+        }
+    }
     @Published public var backgroundLocationIndicatorEnabled: Bool {
         didSet {
             store.backgroundLocationIndicatorEnabled = backgroundLocationIndicatorEnabled
@@ -372,6 +378,7 @@ public final class RelocViewModel: ObservableObject {
         self.durationSeconds = store.durationSeconds
         self.gcj02CorrectionEnabled = store.gcj02CorrectionEnabled
         self.microJitterEnabled = store.microJitterEnabled
+        self.microJitterRadiusMeters = store.microJitterRadiusMeters
         self.backgroundLocationIndicatorEnabled = store.backgroundLocationIndicatorEnabled
         self.appearanceMode = store.appearanceMode
         self.appLanguage = store.appLanguage
@@ -2081,6 +2088,7 @@ public final class RelocViewModel: ObservableObject {
             id: sessionID,
             initialLocation: targetLocation,
             microJitterEnabled: microJitterEnabled,
+            microJitterRadiusMeters: microJitterRadiusMeters,
             trajectoryDriver: trajectoryDriver,
             joystickDriver: joystickDriver,
             onEvent: { [weak self] event in
