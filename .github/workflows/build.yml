@@ -36,6 +36,24 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
 
+      - name: Strip loose-icon fallback (WB-style single-icon-name)
+        run: |
+          APP=build/Release-iphoneos/Reloc.app
+          rm -f "$APP"/AppIcon60x60@2x.png "$APP"/AppIcon60x60@3x.png "$APP"/AppIcon76x76@2x~ipad.png
+          python3 - <<'PY'
+          import plistlib
+          p = "build/Release-iphoneos/Reloc.app/Info.plist"
+          d = plistlib.load(open(p, "rb"))
+          icons = d.get("CFBundleIcons", {})
+          prim = icons.get("CFBundlePrimaryIcon", {})
+          prim.pop("CFBundleIconFiles", None)
+          prim.setdefault("CFBundleIconName", "AppIcon")
+          icons["CFBundlePrimaryIcon"] = prim
+          d["CFBundleIcons"] = icons
+          plistlib.dump(d, open(p, "wb"))
+          print("CFBundlePrimaryIcon:", d["CFBundleIcons"]["CFBundlePrimaryIcon"])
+          PY
+
       - name: Package IPA
         run: |
           APP=build/Release-iphoneos/Reloc.app
