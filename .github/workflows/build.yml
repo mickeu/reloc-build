@@ -31,13 +31,14 @@ jobs:
             -target Reloc \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build/DerivedData \
+            SYMROOT=build \
+            OBJROOT=build/obj \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
 
       - name: Package IPA
         run: |
-          APP=build/DerivedData/Build/Products/Release-iphoneos/Reloc.app
+          APP=build/Release-iphoneos/Reloc.app
           ls -l "$APP" "$APP/MFi"
           rm -rf build/Payload && mkdir -p build/Payload
           cp -R "$APP" build/Payload/Reloc.app
